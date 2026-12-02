@@ -1,0 +1,23 @@
+# Preserve exact source and data bytes used by frozen scientific checksums.
+# Existing paths outside this list retain their previous checkout rules.
+/.gitattributes -text
+/figures/data/cluster_selection/** -text
+/figures/data/espl_comparison/** -text
+/figures/data/espl_robustness/** -text
+/figures/data/espl_turnover_audit/** -text
+/figures/data/joint_turnover_robustness/** -text
+/scripts/cluster_selection.py -text
+/scripts/espl_comparison.py -text
+/scripts/espl_followup.py -text
+/scripts/espl_models.py -text
+/scripts/espl_realisation_check.py -text
+/scripts/espl_robustness.py -text
+/scripts/espl_robustness_models.py -text
+/scripts/espl_turnover_audit.py -text
+/scripts/espl_turnover_linear_check.py -text
+/scripts/joint_turnover_critical_check.py -text
+/scripts/joint_turnover_robustness.py -text
+/tests/test_cluster_selection.py -text
+/tests/test_espl_models.py -text
+/tests/test_espl_realisation.py -text
+/tests/test_espl_robustness_models.py -text

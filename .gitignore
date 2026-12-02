@@ -1,0 +1,85 @@
+# Only the code needed to reproduce the paper's results and figures is versioned.
+# Everything else stays local: manuscript and LaTeX sources (latex_ready/, manuscript/),
+# notes and audits (docs/), generated data and figures (figures/data/, output/, tmp/),
+# archives, Word/PDF/ZIP files and any credentials.
+
+# 1. Ignore everything at the top level, then allow the code directories.
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/requirements.txt
+!/requirements-lock.txt
+!/.python-version
+!/pytest.ini
+!/conftest.py
+!/model/
+!/control/
+!/geometry/
+!/simulation/
+!/stability/
+!/scripts/
+!/figures/
+!/tests/
+
+# 2. Library modules not used by the paper.
+/geometry/reciprocal_space.py
+/model/metrics.py
+
+# 3. Scripts: only the reproduction pipeline (see scripts/reproduce_paper.py).
+/scripts/*
+!/scripts/reproduce_paper.py
+!/scripts/linear_analysis.py
+!/scripts/verify_critical_point.py
+!/scripts/global_sample.py
+!/scripts/audit_revision.py
+!/scripts/audit_signed_mode_gain.py
+!/scripts/timescale_family.py
+!/scripts/growth_validation.py
+!/scripts/robustness_study.py
+!/scripts/validate_robustness_cases.py
+!/scripts/write_robustness_report.py
+!/scripts/pathway_resolution.py
+!/scripts/initial_condition_robustness.py
+!/scripts/timestep_audit.py
+!/scripts/cluster_selection.py
+!/scripts/reviewer_models.py
+!/scripts/reviewer_protocol.py
+!/scripts/espl_models.py
+!/scripts/espl_robustness_models.py
+!/scripts/espl_comparison.py
+!/scripts/espl_followup.py
+!/scripts/espl_robustness.py
+!/scripts/espl_realisation_check.py
+!/scripts/espl_turnover_audit.py
+!/scripts/espl_turnover_linear_check.py
+!/scripts/joint_turnover_robustness.py
+!/scripts/joint_turnover_critical_check.py
+!/scripts/selection_statistics.py
+!/scripts/audit_molecular_patterns.py
+!/scripts/audit_paper_package.py
+!/scripts/audit_nonlinear_filtering.py
+!/scripts/prepare_circuit_schematic.py
+!/scripts/prepare_paper_figures.py
+
+# 4. Figures: plotting helpers and the frozen parameter design only.
+/figures/*
+!/figures/__init__.py
+!/figures/style.py
+!/figures/hex_plot.py
+!/figures/data/
+/figures/data/*
+!/figures/data/global_sample_parameters.csv
+
+# 5. Never commit caches, environments or secrets, wherever they appear.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+*.key
+*.pem
